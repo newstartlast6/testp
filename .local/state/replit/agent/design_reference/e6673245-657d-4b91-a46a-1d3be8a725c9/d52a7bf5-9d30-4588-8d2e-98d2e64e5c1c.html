@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketPlan AI - Website Analysis & Content Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-orange': {
+                            50: '#FFF7ED',
+                            100: '#FFEDD5',
+                            200: '#FED7AA',
+                            300: '#FDBA74',
+                            400: '#FB923C',
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                            800: '#9A3412',
+                            900: '#7C2D12'
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- @COMPONENT: Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-brand-orange-500 to-brand-orange-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">MarketPlan AI</h1>
+                        <p class="text-xs text-gray-500">Smart Content Strategy Generator</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-brand-orange-600 transition-colors">Features</a>
+                    <a href="#" class="text-gray-600 hover:text-brand-orange-600 transition-colors">Pricing</a>
+                    <button class="bg-brand-orange-500 hover:bg-brand-orange-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        Get Started
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- @COMPONENT: WebsiteAnalysisForm [url input, analysis trigger] -->
+        <div id="analysis-form" class="mb-8">
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Analyze Your Website</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Enter your website URL and we'll analyze your content, identify key opportunities, 
+                        and create a personalized marketing strategy across multiple channels.
+                    </p>
+                </div>
+                
+                <div class="max-w-2xl mx-auto">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-1">
+                            <label for="website-url" class="sr-only">Website URL</label>
+                            <input 
+                                type="url" 
+                                id="website-url" 
+                                placeholder="https://yourwebsite.com"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-orange-500 focus:border-transparent"
+                                data-mock="true"
+                            />
+                        </div>
+                        <button 
+                            id="analyze-btn"
+                            class="bg-brand-orange-500 hover:bg-brand-orange-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+                            data-event="click:analyzeWebsite"
+                        >
+                            <i class="fas fa-search mr-2"></i>Analyze Website
+                        </button>
+                    </div>
+                    
+                    <!-- @STATE: showProgress:boolean = false -->
+                    <div id="progress-section" class="mt-6 hidden">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-700">Analyzing your website...</span>
+                                <span class="text-sm text-brand-orange-600">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-brand-orange-500 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                            <div class="mt-3 text-sm text-gray-600">
+                                <div class="flex items-center mb-1">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Website content scraped
+                                </div>
+                                <div class="flex items-center mb-1">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    Keywords extracted
+                                </div>
+                                <div class="flex items-center mb-1">
+                                    <i class="fas fa-spinner fa-spin text-brand-orange-500 mr-2"></i>
+                                    Generating user personas...
+                                </div>
+                                <div class="flex items-center text-gray-400">
+                                    <i class="fas fa-circle text-gray-300 mr-2"></i>
+                                    Creating content strategy
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: WebsiteAnalysisForm -->
+
+        <!-- @COMPONENT: AnalysisResults [keywords, pain points, personas] -->
+        <div id="analysis-results" class="mb-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                
+                <!-- Keywords Card -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-brand-orange-100 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-key text-brand-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900">Key Keywords</h3>
+                    </div>
+                    <div class="space-y-2" data-mock="true">
+                        <span class="inline-block bg-brand-orange-50 text-brand-orange-700 px-3 py-1 rounded-full text-sm">SaaS platform</span>
+                        <span class="inline-block bg-brand-orange-50 text-brand-orange-700 px-3 py-1 rounded-full text-sm">productivity tools</span>
+                        <span class="inline-block bg-brand-orange-50 text-brand-orange-700 px-3 py-1 rounded-full text-sm">team collaboration</span>
+                        <span class="inline-block bg-brand-orange-50 text-brand-orange-700 px-3 py-1 rounded-full text-sm">project management</span>
+                        <span class="inline-block bg-brand-orange-50 text-brand-orange-700 px-3 py-1 rounded-full text-sm">remote work</span>
+                    </div>
+                </div>
+
+                <!-- Pain Points Card -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-exclamation-triangle text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900">Pain Points</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-600" data-mock="true">
+                        <li class="flex items-start">
+                            <i class="fas fa-circle text-red-400 text-xs mt-2 mr-2"></i>
+                            Scattered team communication
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-circle text-red-400 text-xs mt-2 mr-2"></i>
+                            Missed project deadlines
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-circle text-red-400 text-xs mt-2 mr-2"></i>
+                            Inefficient workflow management
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-circle text-red-400 text-xs mt-2 mr-2"></i>
+                            Lack of transparency
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- User Persona Card -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-user-friends text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900">Target Persona</h3>
+                    </div>
+                    <div data-mock="true">
+                        <div class="flex items-center mb-3">
+                            <!-- Profile photo of a professional woman in business attire -->
+                            <img src="https://pixabay.com/get/g7a1f8f269c6f5753be0ffa0306996b7e86dc961f5b1713b02e4ce56860007395c8ceb769de8244bc94cf000f169cff2d6c36aa6e42064a9d44e7bf0def469ab6_1280.jpg" 
+                                 alt="Professional woman representing target persona" 
+                                 class="w-12 h-12 rounded-full mr-3" />
+                            <div>
+                                <h4 class="font-semibold text-gray-900">Sarah Martinez</h4>
+                                <p class="text-sm text-gray-600">Project Manager, 32</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-2">
+                            Manages 5-10 team members at a growing tech startup. 
+                            Struggles with keeping everyone aligned and projects on track.
+                        </p>
+                        <div class="text-xs text-gray-500">
+                            <span class="font-medium">Goals:</span> Streamline workflows, improve team communication
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AnalysisResults -->
+
+        <!-- @COMPONENT: ContentPlanDashboard [daily calendar, channel settings] -->
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">30-Day Content Plan</h2>
+                    <p class="text-gray-600">Your personalized social media strategy across all channels</p>
+                </div>
+                
+                <!-- Channel Frequency Controls -->
+                <div class="mt-4 lg:mt-0">
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-gray-50 rounded-lg px-4 py-2">
+                            <div class="flex items-center">
+                                <i class="fab fa-linkedin text-blue-600 mr-2"></i>
+                                <span class="text-sm text-gray-600 mr-2">LinkedIn:</span>
+                                <select class="text-sm bg-transparent font-medium">
+                                    <option>2x/day</option>
+                                    <option>1x/day</option>
+                                    <option>3x/day</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg px-4 py-2">
+                            <div class="flex items-center">
+                                <i class="fab fa-twitter text-blue-400 mr-2"></i>
+                                <span class="text-sm text-gray-600 mr-2">Twitter:</span>
+                                <select class="text-sm bg-transparent font-medium">
+                                    <option>2x/day</option>
+                                    <option>1x/day</option>
+                                    <option>3x/day</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg px-4 py-2">
+                            <div class="flex items-center">
+                                <i class="fab fa-reddit text-red-500 mr-2"></i>
+                                <span class="text-sm text-gray-600 mr-2">Reddit:</span>
+                                <select class="text-sm bg-transparent font-medium">
+                                    <option>1x/day</option>
+                                    <option>2x/day</option>
+                                    <option>Every 2 days</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Daily Navigation -->
+            <div class="flex overflow-x-auto pb-4 mb-8">
+                <div class="flex space-x-2 min-w-max">
+                    <!-- @MAP: days.map(day => ( -->
+                    <button class="bg-brand-orange-500 text-white px-4 py-2 rounded-lg font-medium whitespace-nowrap">
+                        Day 1 - Today
+                    </button>
+                    <button class="bg-gray-100 text-gray-600 hover:bg-gray-200 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors">
+                        Day 2
+                    </button>
+                    <button class="bg-gray-100 text-gray-600 hover:bg-gray-200 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors">
+                        Day 3
+                    </button>
+                    <button class="bg-gray-100 text-gray-600 hover:bg-gray-200 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors">
+                        Day 4
+                    </button>
+                    <button class="bg-gray-100 text-gray-600 hover:bg-gray-200 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-colors">
+                        Day 5
+                    </button>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Daily Content Grid -->
+            <div class="space-y-6">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-brand-orange-500 text-white rounded-full flex items-center justify-center mr-3">
+                        <span class="text-sm font-bold">1</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900">Monday, Today</h3>
+                    <span class="ml-auto text-sm text-gray-500">5 posts scheduled</span>
+                </div>
+
+                <!-- Content Cards Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                    
+                    <!-- @COMPONENT: TwitterCard [platform-native styling] -->
+                    <div class="bg-black rounded-2xl p-4 text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-blue-400 rounded-bl-full opacity-20"></div>
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center mr-3">
+                                <i class="fab fa-twitter text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm">Twitter Post</h4>
+                                <p class="text-xs text-gray-400">10:00 AM</p>
+                            </div>
+                            <div class="ml-auto text-xs text-gray-400">240/280</div>
+                        </div>
+                        <div class="space-y-3" data-mock="true">
+                            <p class="text-sm leading-relaxed">
+                                🚀 Struggling with scattered team communication? You're not alone! 
+                                
+                                73% of remote teams say poor communication is their #1 challenge.
+                                
+                                Here's how successful teams stay connected: 👇
+                                
+                                #RemoteWork #TeamCollaboration #ProductivityTips
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-gray-400 pt-2 border-t border-gray-700">
+                                <div class="flex space-x-4">
+                                    <span><i class="far fa-comment mr-1"></i>12</span>
+                                    <span><i class="fas fa-retweet mr-1"></i>25</span>
+                                    <span><i class="far fa-heart mr-1"></i>89</span>
+                                </div>
+                                <span><i class="fas fa-share mr-1"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: TwitterCard -->
+
+                    <!-- @COMPONENT: LinkedInCard [professional styling] -->
+                    <div class="bg-white border border-gray-200 rounded-2xl p-4 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-blue-600 rounded-bl-full opacity-10"></div>
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fab fa-linkedin text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-900">LinkedIn Post</h4>
+                                <p class="text-xs text-gray-500">2:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3" data-mock="true">
+                            <p class="text-sm leading-relaxed text-gray-700">
+                                <strong>The Hidden Cost of Poor Project Management</strong>
+                                
+                                Last week, I spoke with Sarah, a project manager at a 50-person startup. She told me something that stuck with me:
+                                
+                                "We were losing 2 hours per day just trying to figure out who was working on what."
+                                
+                                That's 10 hours per week. Per person.
+                                
+                                For her team of 10, that's 100 hours of lost productivity weekly.
+                                
+                                What's the solution? 👇
+                            </p>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="text-xs text-gray-600 font-medium mb-1">Key Insight:</p>
+                                <p class="text-xs text-gray-600">Transparency isn't just nice to have—it's a competitive advantage.</p>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-gray-500 pt-3 border-t border-gray-100">
+                                <div class="flex space-x-4">
+                                    <span><i class="far fa-thumbs-up mr-1"></i>34</span>
+                                    <span><i class="far fa-comment mr-1"></i>8</span>
+                                    <span><i class="fas fa-share mr-1"></i>12</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: LinkedInCard -->
+
+                    <!-- @COMPONENT: RedditCard [forum-style layout] -->
+                    <div class="bg-white border border-gray-200 rounded-2xl p-4 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-red-500 rounded-bl-full opacity-10"></div>
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fab fa-reddit text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-900">Reddit Post</h4>
+                                <p class="text-xs text-gray-500">r/ProjectManagement • 6:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex" data-mock="true">
+                            <!-- Upvote section -->
+                            <div class="flex flex-col items-center mr-3">
+                                <i class="fas fa-arrow-up text-gray-400 text-sm"></i>
+                                <span class="text-sm font-medium text-gray-600 my-1">127</span>
+                                <i class="fas fa-arrow-down text-gray-400 text-sm"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h5 class="font-semibold text-gray-900 mb-2 text-sm">
+                                    What's your biggest project management pain point? Looking for real solutions, not theory.
+                                </h5>
+                                <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                                    I manage a team of 8 developers and we're constantly struggling with:
+                                    
+                                    • People working on the same tasks
+                                    • Unclear priorities 
+                                    • Missed deadlines because of poor communication
+                                    
+                                    We've tried Slack, Asana, Monday.com... but still having issues.
+                                    
+                                    What actually works for your team? Especially interested in hearing from other tech teams.
+                                </p>
+                                <div class="flex items-center text-xs text-gray-500 space-x-3">
+                                    <span><i class="far fa-comment mr-1"></i>43 comments</span>
+                                    <span><i class="fas fa-share mr-1"></i>Share</span>
+                                    <span><i class="fas fa-bookmark mr-1"></i>Save</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: RedditCard -->
+
+                    <!-- Second Twitter Post -->
+                    <div class="bg-black rounded-2xl p-4 text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-blue-400 rounded-bl-full opacity-20"></div>
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center mr-3">
+                                <i class="fab fa-twitter text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm">Twitter Post</h4>
+                                <p class="text-xs text-gray-400">8:00 PM</p>
+                            </div>
+                            <div class="ml-auto text-xs text-gray-400">156/280</div>
+                        </div>
+                        <div class="space-y-3" data-mock="true">
+                            <p class="text-sm leading-relaxed">
+                                💡 Quick productivity tip:
+                                
+                                Start each week by asking your team:
+                                "What's the ONE thing that could derail our sprint?"
+                                
+                                Address it proactively.
+                                
+                                Simple, but it works.
+                                
+                                #ProductivityHacks #TeamManagement
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-gray-400 pt-2 border-t border-gray-700">
+                                <div class="flex space-x-4">
+                                    <span><i class="far fa-comment mr-1"></i>7</span>
+                                    <span><i class="fas fa-retweet mr-1"></i>18</span>
+                                    <span><i class="far fa-heart mr-1"></i>52</span>
+                                </div>
+                                <span><i class="fas fa-share mr-1"></i></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Second LinkedIn Post -->
+                    <div class="bg-white border border-gray-200 rounded-2xl p-4 relative">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-blue-600 rounded-bl-full opacity-10"></div>
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fab fa-linkedin text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-sm text-gray-900">LinkedIn Post</h4>
+                                <p class="text-xs text-gray-500">9:30 PM</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3" data-mock="true">
+                            <p class="text-sm leading-relaxed text-gray-700">
+                                <strong>3 Signs Your Team Needs Better Project Management Tools</strong>
+                                
+                                1️⃣ You're spending more time in "sync meetings" than actual work
+                                2️⃣ Tasks are falling through the cracks regularly  
+                                3️⃣ No one can quickly answer "What's the status of X?"
+                                
+                                Sound familiar? You're not alone.
+                                
+                                The good news? This is fixable with the right approach.
+                                
+                                What's been your experience with project management challenges?
+                            </p>
+                            <div class="flex items-center justify-between text-xs text-gray-500 pt-3 border-t border-gray-100">
+                                <div class="flex space-x-4">
+                                    <span><i class="far fa-thumbs-up mr-1"></i>28</span>
+                                    <span><i class="far fa-comment mr-1"></i>15</span>
+                                    <span><i class="fas fa-share mr-1"></i>6</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View More Days -->
+                <div class="text-center pt-8">
+                    <button class="bg-brand-orange-100 text-brand-orange-700 hover:bg-brand-orange-200 px-6 py-3 rounded-lg font-semibold transition-colors">
+                        View Next 7 Days
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ContentPlanDashboard -->
+
+        <!-- Export & Actions -->
+        <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                <div class="mb-4 sm:mb-0">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Export Your Content Plan</h3>
+                    <p class="text-gray-600">Download or integrate with your favorite tools</p>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button class="bg-green-100 text-green-700 hover:bg-green-200 px-4 py-2 rounded-lg transition-colors">
+                        <i class="fas fa-file-csv mr-2"></i>Export CSV
+                    </button>
+                    <button class="bg-blue-100 text-blue-700 hover:bg-blue-200 px-4 py-2 rounded-lg transition-colors">
+                        <i class="fab fa-google-drive mr-2"></i>Save to Drive
+                    </button>
+                    <button class="bg-purple-100 text-purple-700 hover:bg-purple-200 px-4 py-2 rounded-lg transition-colors">
+                        <i class="fas fa-calendar-alt mr-2"></i>Add to Calendar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TODO: Implement website analysis functionality
+        (function() {
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const progressSection = document.getElementById('progress-section');
+            const websiteUrl = document.getElementById('website-url');
+
+            // TODO: Replace with actual API integration
+            function analyzeWebsite() {
+                const url = websiteUrl.value;
+                if (!url) {
+                    alert('Please enter a website URL');
+                    return;
+                }
+                
+                // Show progress
+                progressSection.classList.remove('hidden');
+                
+                // TODO: Implement actual website scraping and analysis
+                // TODO: Integrate with OpenAI for content generation
+                // TODO: Generate platform-specific content recommendations
+                
+                console.log('Analyzing website:', url);
+            }
+
+            analyzeBtn.addEventListener('click', analyzeWebsite);
+        })();
+    </script>
+</body>
+</html>
